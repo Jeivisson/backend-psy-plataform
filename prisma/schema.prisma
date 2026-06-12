@@ -1,16 +1,61 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  PSYCHOLOGIST
+  PATIENT
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
 }
 
 model User {
-  id        String   @id @default(cuid())
-  name      String
-  email     String   @unique
-  password  String
-  createdAt DateTime @default(now())
+  id            String         @id @default(uuid())
+  name          String
+  gender        Gender         @default(OTHER)
+  email         String         @unique
+  role          UserRole       @default(PATIENT)
+  psychologists Psychologists?
+  password      String
+  createAt      DateTime       @default(now())
+  updateAt      DateTime       @updatedAt
+
+  @@map("users")
+}
+
+model Psychologists {
+  id             String        @id @default(uuid())
+  userId         String        @unique
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  crp            String
+  bio            String
+  attendenceType String
+  city           String
+  state          String
+  verified       Boolean       @default(false)
+  photoUrl       String?
+  specialties    Specialties[] @relation("PsycologistSpecialties")
+  createAt       DateTime      @default(now())
+  updateAt       DateTime      @updatedAt
+
+  @@map("psychologists")
+}
+
+model Specialties {
+  id            String          @id @default(uuid())
+  name          String          @unique
+  psychologists Psychologists[] @relation("PsycologistSpecialties")
+
+  @@map("specialties")
 }
