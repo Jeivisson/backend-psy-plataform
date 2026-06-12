@@ -28,26 +28,36 @@ model User {
   role          UserRole       @default(PATIENT)
   psychologists Psychologists?
   password      String
-  createAt      DateTime       @default(now())
-  updateAt      DateTime       @updatedAt
+
+  favoritedBy Favorites[]
+  reviews     Reviews[]
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
 
   @@map("users")
 }
 
 model Psychologists {
-  id             String        @id @default(uuid())
-  userId         String        @unique
-  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  crp            String
+  id             String  @id @default(uuid())
+  userId         String  @unique
+  user           User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  crp            String  @unique
   bio            String
   attendenceType String
   city           String
   state          String
-  verified       Boolean       @default(false)
+  verified       Boolean @default(false)
   photoUrl       String?
-  specialties    Specialties[] @relation("PsycologistSpecialties")
-  createAt       DateTime      @default(now())
-  updateAt       DateTime      @updatedAt
+
+  specialties Specialties[] @relation("PsycologistSpecialties")
+
+  favoritedBy Favorites[]
+
+  reviews Reviews[]
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
 
   @@map("psychologists")
 }
@@ -58,4 +68,35 @@ model Specialties {
   psychologists Psychologists[] @relation("PsycologistSpecialties")
 
   @@map("specialties")
+}
+
+model Reviews {
+  id String @default(uuid())
+
+  userId         String
+  psychologistId String
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  psychologist Psychologists @relation(fields: [psychologistId], references: [id], onDelete: Cascade)
+  rating       Int
+  comment      String?
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@unique([userId, psychologistId])
+  @@map("reviews")
+}
+
+model Favorites {
+  userId         String
+  psychologistId String
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  psychologist Psychologists @relation(fields: [psychologistId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@id([userId, psychologistId])
+  @@map("favorites")
 }
