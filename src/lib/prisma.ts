@@ -1,17 +1,21 @@
 import "dotenv/config";
 import { PrismaClient } from "../../app/generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
-const globalForPrisma = global as unknown as {
-  prisma: PrismaClient;
+
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
 };
-console.log("DATABASE_URL =", process.env.DATABASE_URL);
+
 const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env.DATABASE_URL!,
 });
-const prisma =
-  globalForPrisma.prisma ||
+
+export const prisma =
+  globalForPrisma.prisma ??
   new PrismaClient({
     adapter,
   });
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
-export default prisma;
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}
