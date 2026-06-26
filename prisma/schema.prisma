@@ -20,6 +20,30 @@ enum Gender {
   PREFER_NOT_TO_SAY
 }
 
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum AttendenceType {
+  ONLINE
+  IN_PERSON
+  BOTH
+}
+
+enum SpecialtiesType {
+  TCC
+  INFANTIL
+  CASAL
+  DEPRESSAO
+  TRANSTORNOS_ALIMENTARES
+  TRANSTORNOS_DE_PERSONALIDADE
+  TRANSTORNOS_DE_ESTRESSE
+  TRANSTORNOS_DE_ANSIEDADE
+}
+
 model User {
   id            String         @id @default(uuid())
   name          String
@@ -29,8 +53,9 @@ model User {
   psychologists Psychologists?
   password      String
 
-  favoritedBy Favorites[]
-  reviews     Reviews[]
+  favoritedBy  Favorites[]
+  reviews      Reviews[]
+  appointments Appointments[]
 
   createAt DateTime @default(now())
   updateAt DateTime @updatedAt
@@ -39,20 +64,22 @@ model User {
 }
 
 model Psychologists {
-  id             String  @id @default(uuid())
-  userId         String  @unique
-  user           User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  crp            String  @unique
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  crp            String         @unique
   bio            String
-  attendenceType String
-  city           String
-  state          String
-  verified       Boolean @default(false)
+  attendenceType AttendenceType @default(BOTH)
+  verified       Boolean        @default(false)
   photoUrl       String?
 
-  specialties Specialties[] @relation("PsycologistSpecialties")
+  specialties PsychologistSpecialty[]
 
-  favoritedBy Favorites[]
+  address PsychologistAddress[]
+
+  favoritedBy  Favorites[]
+  appointments Appointments[]
 
   reviews Reviews[]
 
@@ -63,15 +90,16 @@ model Psychologists {
 }
 
 model Specialties {
-  id            String          @id @default(uuid())
-  name          String          @unique
-  psychologists Psychologists[] @relation("PsycologistSpecialties")
+  id            String                  @id @default(uuid())
+  name          SpecialtiesType         @default(TCC)
+  description   String?
+  psychologists PsychologistSpecialty[]
 
   @@map("specialties")
 }
 
 model Reviews {
-  id String @default(uuid())
+  id String @id @default(uuid())
 
   userId         String
   psychologistId String
@@ -99,4 +127,55 @@ model Favorites {
 
   @@id([userId, psychologistId])
   @@map("favorites")
+}
+
+model Appointments {
+  id String @id @default(uuid())
+
+  userId         String
+  psychologistId String
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  psychologist Psychologists @relation(fields: [psychologistId], references: [id], onDelete: Cascade)
+
+  appointmentDate DateTime
+  status          AppointmentStatus @default(PENDING)
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("appointments")
+}
+
+model PsychologistAddress {
+  id             String        @id @default(uuid())
+  psychologistId String
+  psychologist   Psychologists @relation(fields: [psychologistId], references: [id], onDelete: Cascade)
+  street         String
+  number         String
+  complement     String?
+  neighborhood   String
+  city           String
+  state          String
+  zipCode        String
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("psychologist_addresses")
+}
+
+model PsychologistSpecialty {
+  id             String @id @default(uuid())
+  psychologistId String
+  specialtyId    String
+
+  psychologist Psychologists @relation(fields: [psychologistId], references: [id], onDelete: Cascade)
+  specialty    Specialties   @relation(fields: [specialtyId], references: [id], onDelete: Cascade)
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@unique([psychologistId, specialtyId])
+  @@map("psychologist_specialties")
 }

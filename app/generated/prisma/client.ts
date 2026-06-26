@@ -46,3 +46,38 @@ export { Prisma }
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Psychologists
+ * 
+ */
+export type Psychologists = Prisma.PsychologistsModel
+/**
+ * Model Specialties
+ * 
+ */
+export type Specialties = Prisma.SpecialtiesModel
+/**
+ * Model Reviews
+ * 
+ */
+export type Reviews = Prisma.ReviewsModel
+/**
+ * Model Favorites
+ * 
+ */
+export type Favorites = Prisma.FavoritesModel
+/**
+ * Model Appointments
+ * 
+ */
+export type Appointments = Prisma.AppointmentsModel
+/**
+ * Model PsychologistAddress
+ * 
+ */
+export type PsychologistAddress = Prisma.PsychologistAddressModel
+/**
+ * Model PsychologistSpecialty
+ * 
+ */
+export type PsychologistSpecialty = Prisma.PsychologistSpecialtyModel

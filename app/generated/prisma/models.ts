@@ -9,4 +9,11 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/Psychologists.js'
+export type * from './models/Specialties.js'
+export type * from './models/Reviews.js'
+export type * from './models/Favorites.js'
+export type * from './models/Appointments.js'
+export type * from './models/PsychologistAddress.js'
+export type * from './models/PsychologistSpecialty.js'
 export type * from './commonInputTypes.js'

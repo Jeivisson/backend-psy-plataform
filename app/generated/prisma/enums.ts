@@ -9,7 +9,53 @@
 * 🟢 You can import this file directly.
 */
 
+export const UserRole = {
+  ADMIN: 'ADMIN',
+  PSYCHOLOGIST: 'PSYCHOLOGIST',
+  PATIENT: 'PATIENT'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const Gender = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  OTHER: 'OTHER',
+  PREFER_NOT_TO_SAY: 'PREFER_NOT_TO_SAY'
+} as const
+
+export type Gender = (typeof Gender)[keyof typeof Gender]
+
+
+export const AppointmentStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
+
+
+export const AttendenceType = {
+  ONLINE: 'ONLINE',
+  IN_PERSON: 'IN_PERSON',
+  BOTH: 'BOTH'
+} as const
+
+export type AttendenceType = (typeof AttendenceType)[keyof typeof AttendenceType]
+
+
+export const SpecialtiesType = {
+  TCC: 'TCC',
+  INFANTIL: 'INFANTIL',
+  CASAL: 'CASAL',
+  DEPRESSAO: 'DEPRESSAO',
+  TRANSTORNOS_ALIMENTARES: 'TRANSTORNOS_ALIMENTARES',
+  TRANSTORNOS_DE_PERSONALIDADE: 'TRANSTORNOS_DE_PERSONALIDADE',
+  TRANSTORNOS_DE_ESTRESSE: 'TRANSTORNOS_DE_ESTRESSE',
+  TRANSTORNOS_DE_ANSIEDADE: 'TRANSTORNOS_DE_ANSIEDADE'
+} as const
+
+export type SpecialtiesType = (typeof SpecialtiesType)[keyof typeof SpecialtiesType]

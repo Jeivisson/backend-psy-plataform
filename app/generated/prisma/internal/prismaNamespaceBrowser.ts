@@ -51,7 +51,14 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Psychologists: 'Psychologists',
+  Specialties: 'Specialties',
+  Reviews: 'Reviews',
+  Favorites: 'Favorites',
+  Appointments: 'Appointments',
+  PsychologistAddress: 'PsychologistAddress',
+  PsychologistSpecialty: 'PsychologistSpecialty'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -73,12 +80,102 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  gender: 'gender',
   email: 'email',
+  role: 'role',
   password: 'password',
-  createdAt: 'createdAt'
+  createAt: 'createAt',
+  updateAt: 'updateAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const PsychologistsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  crp: 'crp',
+  bio: 'bio',
+  attendenceType: 'attendenceType',
+  verified: 'verified',
+  photoUrl: 'photoUrl',
+  createAt: 'createAt',
+  updateAt: 'updateAt'
+} as const
+
+export type PsychologistsScalarFieldEnum = (typeof PsychologistsScalarFieldEnum)[keyof typeof PsychologistsScalarFieldEnum]
+
+
+export const SpecialtiesScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type SpecialtiesScalarFieldEnum = (typeof SpecialtiesScalarFieldEnum)[keyof typeof SpecialtiesScalarFieldEnum]
+
+
+export const ReviewsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  psychologistId: 'psychologistId',
+  rating: 'rating',
+  comment: 'comment',
+  createAt: 'createAt',
+  updateAt: 'updateAt'
+} as const
+
+export type ReviewsScalarFieldEnum = (typeof ReviewsScalarFieldEnum)[keyof typeof ReviewsScalarFieldEnum]
+
+
+export const FavoritesScalarFieldEnum = {
+  userId: 'userId',
+  psychologistId: 'psychologistId',
+  createdAt: 'createdAt'
+} as const
+
+export type FavoritesScalarFieldEnum = (typeof FavoritesScalarFieldEnum)[keyof typeof FavoritesScalarFieldEnum]
+
+
+export const AppointmentsScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  psychologistId: 'psychologistId',
+  appointmentDate: 'appointmentDate',
+  status: 'status',
+  createAt: 'createAt',
+  updateAt: 'updateAt'
+} as const
+
+export type AppointmentsScalarFieldEnum = (typeof AppointmentsScalarFieldEnum)[keyof typeof AppointmentsScalarFieldEnum]
+
+
+export const PsychologistAddressScalarFieldEnum = {
+  id: 'id',
+  psychologistId: 'psychologistId',
+  street: 'street',
+  number: 'number',
+  complement: 'complement',
+  neighborhood: 'neighborhood',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  createAt: 'createAt',
+  updateAt: 'updateAt'
+} as const
+
+export type PsychologistAddressScalarFieldEnum = (typeof PsychologistAddressScalarFieldEnum)[keyof typeof PsychologistAddressScalarFieldEnum]
+
+
+export const PsychologistSpecialtyScalarFieldEnum = {
+  id: 'id',
+  psychologistId: 'psychologistId',
+  specialtyId: 'specialtyId',
+  createAt: 'createAt',
+  updateAt: 'updateAt'
+} as const
+
+export type PsychologistSpecialtyScalarFieldEnum = (typeof PsychologistSpecialtyScalarFieldEnum)[keyof typeof PsychologistSpecialtyScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -95,4 +192,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
